@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -11,6 +12,7 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
 	"time"
 
@@ -63,6 +65,17 @@ func main() {
 	mux.HandleFunc("POST /orgs", s.createOrg)
 	mux.HandleFunc("POST /orgs/invites", s.inviteMember)
 	mux.HandleFunc("POST /orgs/invites/accept", s.acceptInvite)
+	mux.HandleFunc("GET /admin/organizations", s.adminOrganizations)
+	mux.HandleFunc("GET /admin/domains", s.adminDomains)
+	mux.HandleFunc("GET /admin/mailboxes", s.adminMailboxes)
+	mux.HandleFunc("GET /admin/members", s.adminMembers)
+	mux.HandleFunc("GET /admin/invites", s.adminInvites)
+	mux.HandleFunc("GET /admin/api-keys", s.adminAPIKeys)
+	mux.HandleFunc("GET /admin/webhooks", s.adminWebhooks)
+	mux.HandleFunc("GET /mail/mailboxes", s.mailMailboxes)
+	mux.HandleFunc("GET /mail/folders", s.mailFolders)
+	mux.HandleFunc("GET /mail/messages", s.mailMessages)
+	mux.HandleFunc("GET /mail/messages/{messageID}", s.mailMessageByID)
 	mux.HandleFunc("GET /domains/export", s.exportDomain)
 	mux.HandleFunc("POST /domains/import", s.importDomain)
 	mux.HandleFunc("POST /push/devices/register", s.registerPushDevice)
@@ -201,13 +214,23 @@ func (s *server) acceptInvite(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) exportDomain(w http.ResponseWriter, r *http.Request) {
-	if _, err := s.requireAuth(r); err != nil {
+	userID, err := s.requireAuth(r)
+	if err != nil {
 		writeError(w, http.StatusUnauthorized, err.Error())
 		return
 	}
 	domain := strings.TrimSpace(r.URL.Query().Get("domain"))
 	if domain == "" {
 		writeError(w, http.StatusBadRequest, "domain is required")
+		return
+	}
+	allowed, err := s.store.UserCanAccessDomain(r.Context(), userID, domain)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	if !allowed {
+		writeError(w, http.StatusForbidden, "domain access denied")
 		return
 	}
 
@@ -272,13 +295,23 @@ func (s *server) exportDomain(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) importDomain(w http.ResponseWriter, r *http.Request) {
-	if _, err := s.requireAuth(r); err != nil {
+	userID, err := s.requireAuth(r)
+	if err != nil {
 		writeError(w, http.StatusUnauthorized, err.Error())
 		return
 	}
 	domain := strings.TrimSpace(r.URL.Query().Get("domain"))
 	if domain == "" {
 		writeError(w, http.StatusBadRequest, "domain is required")
+		return
+	}
+	allowed, err := s.store.UserCanAccessDomain(r.Context(), userID, domain)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	if !allowed {
+		writeError(w, http.StatusForbidden, "domain access denied")
 		return
 	}
 
@@ -486,6 +519,226 @@ func (s *server) createOrgAPIKey(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+func (s *server) adminOrganizations(w http.ResponseWriter, r *http.Request) {
+	userID, err := s.requireAuth(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	orgs, err := s.store.ListUserOrganizations(r.Context(), userID)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"organizations": orgs})
+}
+
+func (s *server) adminDomains(w http.ResponseWriter, r *http.Request) {
+	userID, err := s.requireAuth(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	orgID, err := s.store.ResolveOrganizationForUser(r.Context(), userID, strings.TrimSpace(r.URL.Query().Get("organization_id")))
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	items, err := s.store.ListDomainsByOrganization(r.Context(), orgID)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"domains": items})
+}
+
+func (s *server) adminMailboxes(w http.ResponseWriter, r *http.Request) {
+	userID, err := s.requireAuth(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	orgID, err := s.store.ResolveOrganizationForUser(r.Context(), userID, strings.TrimSpace(r.URL.Query().Get("organization_id")))
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	items, err := s.store.ListMailboxesByOrganization(r.Context(), orgID)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"mailboxes": items})
+}
+
+func (s *server) adminMembers(w http.ResponseWriter, r *http.Request) {
+	userID, err := s.requireAuth(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	orgID, err := s.store.ResolveOrganizationForUser(r.Context(), userID, strings.TrimSpace(r.URL.Query().Get("organization_id")))
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	items, err := s.store.ListMembersByOrganization(r.Context(), orgID)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"members": items})
+}
+
+func (s *server) adminInvites(w http.ResponseWriter, r *http.Request) {
+	userID, err := s.requireAuth(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	orgID, err := s.store.ResolveOrganizationForUser(r.Context(), userID, strings.TrimSpace(r.URL.Query().Get("organization_id")))
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	items, err := s.store.ListInvitesByOrganization(r.Context(), orgID)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"invites": items})
+}
+
+func (s *server) adminAPIKeys(w http.ResponseWriter, r *http.Request) {
+	userID, err := s.requireAuth(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	orgID, err := s.store.ResolveOrganizationForUser(r.Context(), userID, strings.TrimSpace(r.URL.Query().Get("organization_id")))
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	items, err := s.store.ListOrganizationAPIKeys(r.Context(), orgID)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"api_keys": items})
+}
+
+func (s *server) adminWebhooks(w http.ResponseWriter, r *http.Request) {
+	userID, err := s.requireAuth(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	orgID, err := s.store.ResolveOrganizationForUser(r.Context(), userID, strings.TrimSpace(r.URL.Query().Get("organization_id")))
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	items, err := s.store.ListOrganizationWebhooks(r.Context(), orgID)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"webhooks": items})
+}
+
+func (s *server) mailMailboxes(w http.ResponseWriter, r *http.Request) {
+	userID, err := s.requireAuth(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	orgID, err := s.store.ResolveOrganizationForUser(r.Context(), userID, strings.TrimSpace(r.URL.Query().Get("organization_id")))
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	items, err := s.store.ListMailboxesForUser(r.Context(), userID, orgID)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"mailboxes": items})
+}
+
+func (s *server) mailFolders(w http.ResponseWriter, r *http.Request) {
+	userID, err := s.requireAuth(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	mailboxID := strings.TrimSpace(r.URL.Query().Get("mailbox_id"))
+	if mailboxID == "" {
+		writeError(w, http.StatusBadRequest, "mailbox_id is required")
+		return
+	}
+	items, err := s.store.ListFoldersForMailboxByUser(r.Context(), userID, mailboxID)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"folders": items})
+}
+
+func (s *server) mailMessages(w http.ResponseWriter, r *http.Request) {
+	userID, err := s.requireAuth(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	folderID := strings.TrimSpace(r.URL.Query().Get("folder_id"))
+	if folderID == "" {
+		writeError(w, http.StatusBadRequest, "folder_id is required")
+		return
+	}
+	limit := parseIntDefault(r.URL.Query().Get("limit"), 50)
+	offset := parseIntDefault(r.URL.Query().Get("offset"), 0)
+	if limit < 1 || limit > 200 {
+		limit = 50
+	}
+	if offset < 0 {
+		offset = 0
+	}
+	items, err := s.store.ListMessagesForFolderByUser(r.Context(), userID, folderID, limit, offset)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"messages": items,
+		"limit":    limit,
+		"offset":   offset,
+	})
+}
+
+func (s *server) mailMessageByID(w http.ResponseWriter, r *http.Request) {
+	userID, err := s.requireAuth(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	messageID := strings.TrimSpace(r.PathValue("messageID"))
+	if messageID == "" {
+		writeError(w, http.StatusBadRequest, "message id is required")
+		return
+	}
+	msg, err := s.store.GetMessageByIDForUser(r.Context(), userID, messageID)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			writeError(w, http.StatusNotFound, "message not found")
+			return
+		}
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"message": msg})
+}
+
 func (s *server) apiCreateDomain(w http.ResponseWriter, r *http.Request) {
 	principal, err := s.requireAPIKeyWithScopes(r, "domains:write", "admin:*")
 	if err != nil {
@@ -684,4 +937,12 @@ func hasScope(scopes []string, needed string) bool {
 		}
 	}
 	return false
+}
+
+func parseIntDefault(v string, fallback int) int {
+	n, err := strconv.Atoi(strings.TrimSpace(v))
+	if err != nil {
+		return fallback
+	}
+	return n
 }

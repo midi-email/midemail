@@ -11,6 +11,33 @@
 - `POST /orgs/api-keys`
   - create scoped organization API key
 
+## Admin read endpoints (Bearer auth)
+
+- `GET /admin/organizations`
+- `GET /admin/domains?organization_id=<uuid>`
+- `GET /admin/mailboxes?organization_id=<uuid>`
+- `GET /admin/members?organization_id=<uuid>`
+- `GET /admin/invites?organization_id=<uuid>`
+- `GET /admin/api-keys?organization_id=<uuid>`
+- `GET /admin/webhooks?organization_id=<uuid>`
+
+Notes:
+
+- `organization_id` is optional; when omitted, the API resolves to the first organization the user belongs to.
+- Each endpoint verifies organization membership before returning data.
+
+## Mail client endpoints (Bearer auth)
+
+- `GET /mail/mailboxes?organization_id=<uuid>`
+- `GET /mail/folders?mailbox_id=<uuid>`
+- `GET /mail/messages?folder_id=<uuid>&limit=50&offset=0`
+- `GET /mail/messages/{messageID}`
+
+Notes:
+
+- These endpoints return only resources the authenticated user can access through organization membership.
+- Message listing supports pagination via `limit` and `offset`.
+
 ## Push notifications
 
 - `POST /push/devices/register`
@@ -27,6 +54,10 @@
 - `POST /domains/import?domain=example.com`
   - multipart field: `archive`
   - imports ZIP backup into target domain
+
+Security:
+
+- export/import now require both bearer auth and organization-domain access checks.
 
 ## API-key provisioning and mail operations (`/v1/*`)
 
