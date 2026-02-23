@@ -105,8 +105,8 @@ export function SignInPage() {
         {/* Brand */}
         <div className="mb-7 flex flex-col items-center gap-2">
           <Link to="/" className="flex items-center gap-2.5">
-            <img src="/logo.svg" alt="MideMail" className="h-9 w-9" />
-            <span className="text-lg font-bold tracking-wide text-white">MideMail</span>
+            <img src="/logo.svg" alt="Middl Mail" className="h-9 w-9" />
+            <span className="text-lg font-bold tracking-wide text-white">Middl Mail</span>
           </Link>
           <p className="text-xs text-slate-600">by Webcrft Labs (Pty) Ltd</p>
         </div>
@@ -114,7 +114,7 @@ export function SignInPage() {
         {/* Card */}
         <div className="overflow-hidden rounded-2xl border border-white/[0.1] bg-slate-900/80 shadow-2xl shadow-black/60 backdrop-blur-sm">
           <div className="px-7 pb-6 pt-6">
-            <h1 className="text-base font-bold text-white">Sign in to MideMail</h1>
+            <h1 className="text-base font-bold text-white">Sign in to Middl Mail</h1>
             <p className="mt-1 text-xs text-slate-500">Access your mailboxes and admin portal.</p>
 
             {/* Email / password form */}

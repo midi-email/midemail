@@ -259,7 +259,7 @@ function SidebarNav({ onOpenSearch, onClose }) {
       <div className="border-t border-white/[0.06] px-3 py-3">
         <Link to="/" className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-slate-600 transition hover:bg-white/[0.04] hover:text-slate-300">
           <Ico name="arrowL" className="h-3 w-3" />
-          Back to MideMail
+          Back to Middl Mail
         </Link>
       </div>
     </div>
@@ -295,8 +295,8 @@ function ApiDocsLayout({ children, prev, next }) {
             {sidebarOpen ? <Ico name="x" className="h-5 w-5" /> : <Ico name="menu" className="h-5 w-5" />}
           </button>
           <Link to="/" className="flex items-center gap-2.5">
-            <img src="/logo.svg" alt="MideMail" className="h-6 w-6" />
-            <span className="text-sm font-bold tracking-wide text-white">MideMail</span>
+            <img src="/logo.svg" alt="Middl Mail" className="h-6 w-6" />
+            <span className="text-sm font-bold tracking-wide text-white">Middl Mail</span>
           </Link>
           <span className="text-slate-700">/</span>
           <Link to="/api-docs" className="text-[13px] font-medium text-slate-400 transition hover:text-white">API Docs</Link>
@@ -371,9 +371,9 @@ function ApiHomePage() {
             <Ico name="key" className="h-3 w-3" />
             API Reference
           </span>
-          <h1 className="relative mt-3 text-4xl font-bold leading-tight tracking-tight text-white">MideMail API Docs</h1>
+          <h1 className="relative mt-3 text-4xl font-bold leading-tight tracking-tight text-white">Middl Mail API Docs</h1>
           <p className="relative mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
-            Integrate mailbox provisioning, domain controls, member workflows, and secure delivery operations using MideMail APIs.
+            Integrate mailbox provisioning, domain controls, member workflows, and secure delivery operations using Middl Mail APIs.
           </p>
         </div>
 
@@ -415,7 +415,7 @@ function AuthPage() {
     <ApiDocsLayout prev={{ path: '', label: 'Overview' }} next={{ path: 'mail', label: 'Mail APIs' }}>
       <ApiShell title="Authentication" badge="Auth">
         <Note>
-          MideMail uses <strong>JWT bearer tokens</strong> for user endpoints and <strong>scoped API keys</strong> for <code className="rounded bg-blue-900/40 px-1.5 text-[12px]">/v1</code> automation routes. All endpoints require HTTPS.
+          Middl Mail uses <strong>JWT bearer tokens</strong> for user endpoints and <strong>scoped API keys</strong> for <code className="rounded bg-blue-900/40 px-1.5 text-[12px]">/v1</code> automation routes. All endpoints require HTTPS.
         </Note>
 
         <h3 className="mb-3 text-base font-semibold text-white">OAuth flow</h3>
@@ -576,7 +576,7 @@ function SecurityPage() {
     <ApiDocsLayout prev={{ path: 'admin', label: 'Admin APIs' }} next={null}>
       <ApiShell title="Security" badge="Security">
         <h3 className="mb-3 text-base font-semibold text-white">Authentication model</h3>
-        <p className="mb-4 text-sm text-slate-400">MideMail uses two auth mechanisms:</p>
+        <p className="mb-4 text-sm text-slate-400">Middl Mail uses two auth mechanisms:</p>
         <div className="mb-5 grid gap-3 sm:grid-cols-2">
           {[
             { t: 'JWT Bearer Token', d: 'Issued after Google OAuth. Used by the Mail Client and Admin Portal UI. Short-lived (1 hour), refreshable.' },
@@ -620,7 +620,7 @@ function SecurityPage() {
       </div>
 
         <h3 className="mb-3 mt-6 text-base font-semibold text-white">Webhook signature verification</h3>
-        <p className="mb-3 text-sm text-slate-400">Every webhook payload includes an <code className="rounded bg-slate-800 px-1.5 text-[12px] text-slate-200">X-MideMail-Signature</code> header. Verify it with your webhook secret:</p>
+        <p className="mb-3 text-sm text-slate-400">Every webhook payload includes an <code className="rounded bg-slate-800 px-1.5 text-[12px] text-slate-200">X-Middl-Mail-Signature</code> header. Verify it with your webhook secret:</p>
         <pre className="overflow-x-auto rounded-lg bg-slate-900 p-3 text-[11px] text-slate-300">
 {`// Node.js example
 const sig = req.headers['x-midemail-signature']

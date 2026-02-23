@@ -278,8 +278,8 @@ export function LandingPage() {
       <header className="relative z-10 border-b border-white/10 bg-[#060b17]/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="inline-flex items-center gap-2.5 no-underline">
-            <img src="/logo.svg" alt="MideMail" className="h-7 w-7" />
-            <span className="text-sm font-bold tracking-wide text-white">MideMail</span>
+            <img src="/logo.svg" alt="Middl Mail" className="h-7 w-7" />
+            <span className="text-sm font-bold tracking-wide text-white">Middl Mail</span>
           </Link>
           <nav className="hidden items-center gap-7 text-sm text-slate-300 md:flex">
             <a href="#features" className="transition hover:text-white">Features</a>
@@ -395,7 +395,7 @@ export function LandingPage() {
                   <span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">finally under control.</span>
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                  Stop context-switching between tools. MideMail puts your inbox, domain controls, and delivery policy in one place — ready on day one.
+                  Stop context-switching between tools. Middl Mail puts your inbox, domain controls, and delivery policy in one place — ready on day one.
                 </p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <Link to={mailHref} className="inline-flex items-center justify-center rounded-xl bg-blue-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-900/40 transition hover:bg-blue-400 active:scale-95">
@@ -436,8 +436,8 @@ export function LandingPage() {
             {/* Brand */}
             <div className="md:col-span-2">
               <Link to="/" className="inline-flex items-center gap-2.5">
-                <img src="/logo.svg" alt="MideMail" className="h-7 w-7" />
-                <span className="text-sm font-bold tracking-wide text-white">MideMail</span>
+                <img src="/logo.svg" alt="Middl Mail" className="h-7 w-7" />
+                <span className="text-sm font-bold tracking-wide text-white">Middl Mail</span>
               </Link>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
                 Open-source mail operations platform for teams that need reliable inbox workflows, strong governance controls, and API-driven automation.

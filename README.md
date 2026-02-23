@@ -1,4 +1,4 @@
-# midemail
+# Middl Mail
 
 Open-source email infrastructure: SMTP inbound/submission, IMAP, orchestration, async workers, auth, push notifications, and portable domain export/import.
 

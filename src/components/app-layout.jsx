@@ -5,8 +5,8 @@ import { useAuth } from '../context/auth-context'
 function Brand() {
   return (
     <NavLink to="/" className="flex items-center gap-2.5 no-underline">
-      <img src="/logo.svg" alt="MideMail" className="h-7 w-7" />
-      <span className="text-sm font-bold tracking-wide text-white">MideMail</span>
+      <img src="/logo.svg" alt="Middl Mail" className="h-7 w-7" />
+      <span className="text-sm font-bold tracking-wide text-white">Middl Mail</span>
     </NavLink>
   )
 }

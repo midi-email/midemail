@@ -36,7 +36,7 @@ const SEARCH_INDEX = [
   { title: 'Getting Started', desc: 'Sign in, create org, add domain, provision mailboxes', path: 'getting-started', keywords: ['setup', 'start', 'sign in', 'domain', 'onboard'] },
   { title: 'Admin Workflows', desc: 'API keys, webhooks, domain export, delivery controls', path: 'admin-workflows', keywords: ['api keys', 'webhooks', 'export', 'relay', 'admin'] },
   { title: 'Mail Client Guide', desc: 'Inbox, folders, search, compose', path: 'mail-client', keywords: ['inbox', 'compose', 'folders', 'search', 'send'] },
-  { title: 'Terms of Service', desc: 'Legal terms governing use of MideMail', path: 'terms', keywords: ['terms', 'legal', 'conditions'] },
+  { title: 'Terms of Service', desc: 'Legal terms governing use of Middl Mail', path: 'terms', keywords: ['terms', 'legal', 'conditions'] },
   { title: 'Privacy Policy & POPIA', desc: 'Data protection and POPIA compliance', path: 'privacy', keywords: ['privacy', 'popia', 'data', 'gdpr', 'personal information'] },
 ]
 
@@ -192,7 +192,7 @@ function SidebarNav({ onOpenSearch, onClose }) {
       <div className="border-t border-white/[0.06] px-3 py-3">
         <Link to="/" className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-slate-600 transition hover:bg-white/[0.04] hover:text-slate-300">
           <Ico name="arrowL" className="h-3 w-3" />
-          Back to MideMail
+          Back to Middl Mail
         </Link>
       </div>
     </div>
@@ -222,8 +222,8 @@ function DocsLayout({ children, prev, next }) {
             {sidebarOpen ? <Ico name="x" className="h-5 w-5" /> : <Ico name="menu" className="h-5 w-5" />}
           </button>
           <Link to="/" className="flex items-center gap-2.5">
-            <img src="/logo.svg" alt="MideMail" className="h-6 w-6" />
-            <span className="text-sm font-bold tracking-wide text-white">MideMail</span>
+            <img src="/logo.svg" alt="Middl Mail" className="h-6 w-6" />
+            <span className="text-sm font-bold tracking-wide text-white">Middl Mail</span>
           </Link>
           <span className="text-slate-700">/</span>
           <Link to="/docs" className="text-[13px] font-medium text-slate-400 transition hover:text-white">Docs</Link>
@@ -333,7 +333,7 @@ const ALL_DOCS = [
   { icon: 'inbox', label: 'Mail Client Guide', desc: 'Inbox, folders, search, compose', path: 'mail-client' },
   { icon: 'admin', label: 'Admin Workflows', desc: 'API keys, webhooks, delivery policy', path: 'admin-workflows' },
   { icon: 'key', label: 'API Reference', desc: 'Full REST API documentation', path: '/api-docs', external: true },
-  { icon: 'file', label: 'Terms of Service', desc: 'Legal terms for using MideMail', path: 'terms' },
+  { icon: 'file', label: 'Terms of Service', desc: 'Legal terms for using Middl Mail', path: 'terms' },
   { icon: 'shield', label: 'Privacy Policy & POPIA', desc: 'Data handling and SA compliance', path: 'privacy' },
 ]
 
@@ -348,18 +348,18 @@ function Overview() {
           Documentation
         </span>
         <h1 className="relative mt-3 text-4xl font-bold leading-tight tracking-tight text-white">
-          Welcome to MideMail Docs
+          Welcome to Middl Mail Docs
         </h1>
         <p className="relative mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
           Everything you need to provision mailboxes, manage domains, run daily inbox operations, and integrate with the REST API.
         </p>
       </div>
 
-      {/* What is MideMail */}
+      {/* What is Middl Mail */}
       <div className="mb-10 rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 sm:p-6">
-        <h2 className="mb-3 text-base font-semibold text-white">What is MideMail?</h2>
+        <h2 className="mb-3 text-base font-semibold text-white">What is Middl Mail?</h2>
         <div className="space-y-2 text-sm leading-relaxed text-slate-400">
-          <p>MideMail is an <strong className="text-slate-200">open-source mail operations platform</strong> built for teams that need reliable webmail, domain governance, and automation workflows in one place.</p>
+          <p>Middl Mail is an <strong className="text-slate-200">open-source mail operations platform</strong> built for teams that need reliable webmail, domain governance, and automation workflows in one place.</p>
           <p>Built and maintained by <strong className="text-slate-200">{COMPANY}</strong> in South Africa. Source code is on <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="text-blue-400 transition hover:text-blue-300">GitHub</a>.</p>
         </div>
       </div>
@@ -436,7 +436,7 @@ function GettingStarted() {
       <DocShell title="Getting Started" badge="Guide">
         <h3>Prerequisites</h3>
         <ul>
-          <li>An account on MideMail (email/password or Google OAuth)</li>
+          <li>An account on Middl Mail (email/password or Google OAuth)</li>
           <li>A domain name with DNS management access</li>
         </ul>
         <h3>1 — Sign in</h3>
@@ -481,7 +481,7 @@ function AdminWorkflows() {
         <h3>API Keys</h3>
         <p>Go to <strong>API Keys → Create</strong> to generate a scoped key. Each key has a defined scope (e.g. <code>mailboxes:write</code>, <code>domains:read</code>, <code>admin:*</code>) and can be revoked at any time. Keys are shown once — copy them immediately.</p>
         <h3>Webhooks</h3>
-        <p>Configure webhook endpoints at <strong>Webhooks → Add</strong>. MideMail sends a signed <code>POST</code> for events like <code>message.received</code>, <code>mailbox.created</code>, and <code>domain.verified</code>. Each payload includes an <code>X-MideMail-Signature</code> header for verification.</p>
+        <p>Configure webhook endpoints at <strong>Webhooks → Add</strong>. Middl Mail sends a signed <code>POST</code> for events like <code>message.received</code>, <code>mailbox.created</code>, and <code>domain.verified</code>. Each payload includes an <code>X-Middl-Mail-Signature</code> header for verification.</p>
         <h3>Domain export / import</h3>
         <p>Use <strong>Domains → Export</strong> to download a full snapshot of a domain including its mailboxes. Import it under a different organization for migrations or backups. Ownership checks prevent cross-org access.</p>
         <h3>Delivery controls</h3>
@@ -497,11 +497,11 @@ function TermsOfService() {
       <DocShell title="Terms of Service" badge="Legal">
         <p className="text-xs text-slate-500">Last updated: {UPDATED}</p>
         <h3>1. About us</h3>
-        <p>MideMail is a product of <strong>{COMPANY}</strong>, a company incorporated in the Republic of South Africa. By accessing or using MideMail you agree to these Terms of Service.</p>
+        <p>Middl Mail is a product of <strong>{COMPANY}</strong>, a company incorporated in the Republic of South Africa. By accessing or using Middl Mail you agree to these Terms of Service.</p>
         <h3>2. Use of the platform</h3>
-        <p>You may use MideMail only for lawful purposes. You agree not to:</p>
+        <p>You may use Middl Mail only for lawful purposes. You agree not to:</p>
         <ul>
-          <li>Use MideMail to send unsolicited bulk email (spam)</li>
+          <li>Use Middl Mail to send unsolicited bulk email (spam)</li>
           <li>Attempt to gain unauthorized access to any system or account</li>
           <li>Use the platform to transmit malicious code, viruses, or harmful content</li>
           <li>Violate any applicable South African or international law</li>
@@ -509,13 +509,13 @@ function TermsOfService() {
         <h3>3. Your account</h3>
         <p>You are responsible for maintaining the confidentiality of your credentials and for all activity that occurs under your account.</p>
         <h3>4. Open source</h3>
-        <p>MideMail's source code is available on GitHub under its stated open-source licence. The licence governs use of the source code separately from these Terms.</p>
+        <p>Middl Mail's source code is available on GitHub under its stated open-source licence. The licence governs use of the source code separately from these Terms.</p>
         <h3>5. Service availability</h3>
         <p>We aim for 99.9% uptime but do not guarantee uninterrupted availability. We are not liable for losses caused by downtime.</p>
         <h3>6. Intellectual property</h3>
-        <p>The MideMail name, logo, and brand materials are the property of {COMPANY}. The underlying software is open source.</p>
+        <p>The Middl Mail name, logo, and brand materials are the property of {COMPANY}. The underlying software is open source.</p>
         <h3>7. Limitation of liability</h3>
-        <p>To the maximum extent permitted by South African law, {COMPANY} is not liable for indirect, incidental, or consequential damages arising from your use of MideMail.</p>
+        <p>To the maximum extent permitted by South African law, {COMPANY} is not liable for indirect, incidental, or consequential damages arising from your use of Middl Mail.</p>
         <h3>8. Governing law</h3>
         <p>These Terms are governed by the laws of the Republic of South Africa. Disputes shall be subject to South African court jurisdiction.</p>
         <h3>9. Changes</h3>
@@ -533,7 +533,7 @@ function PrivacyPolicy() {
       <DocShell title="Privacy Policy & POPIA" badge="Legal">
         <p className="text-xs text-slate-500">Last updated: {UPDATED}</p>
         <Callout type="info">
-          This Privacy Policy applies to MideMail, operated by <strong>{COMPANY}</strong>. We are committed to protecting your personal information in accordance with the <strong>Protection of Personal Information Act 4 of 2013 (POPIA)</strong>.
+          This Privacy Policy applies to Middl Mail, operated by <strong>{COMPANY}</strong>. We are committed to protecting your personal information in accordance with the <strong>Protection of Personal Information Act 4 of 2013 (POPIA)</strong>.
         </Callout>
         <h3>1. Responsible party</h3>
         <p><strong>{COMPANY}</strong> is the responsible party as defined under POPIA.</p>
