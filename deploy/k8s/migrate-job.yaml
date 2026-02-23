@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: midemail-migrate
+  namespace: midemail
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migrate
+          image: ghcr.io/your-org/midemail:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MIDEMAIL_SERVICE
+              value: migrate
+            - name: MIDEMAIL_MIGRATE_ARGS
+              value: up
+          envFrom:
+            - configMapRef:
+                name: midemail-config
+            - secretRef:
+                name: midemail-secrets

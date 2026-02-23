@@ -1,0 +1,7 @@
+.git
+.gitignore
+oldmail
+deploy
+**/*_test.go
+README.md
+LICENSE

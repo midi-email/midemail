@@ -1,0 +1,67 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: midemail-api
+  namespace: midemail
+spec:
+  selector:
+    app: midemail-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: midemail-autoconfig
+  namespace: midemail
+spec:
+  selector:
+    app: midemail-autoconfig
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: midemail-smtp-inbound
+  namespace: midemail
+spec:
+  type: LoadBalancer
+  selector:
+    app: midemail-smtp-inbound
+  ports:
+    - name: smtp-in
+      port: 25
+      targetPort: 2525
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: midemail-smtp-submission
+  namespace: midemail
+spec:
+  type: LoadBalancer
+  selector:
+    app: midemail-smtp-submission
+  ports:
+    - name: smtp-sub
+      port: 587
+      targetPort: 2587
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: midemail-imap
+  namespace: midemail
+spec:
+  type: LoadBalancer
+  selector:
+    app: midemail-imap
+  ports:
+    - name: imap
+      port: 993
+      targetPort: 2993

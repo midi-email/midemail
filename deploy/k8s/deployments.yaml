@@ -1,0 +1,205 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: midemail-api
+  namespace: midemail
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: midemail-api
+  template:
+    metadata:
+      labels:
+        app: midemail-api
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/your-org/midemail:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MIDEMAIL_SERVICE
+              value: api
+          envFrom:
+            - configMapRef:
+                name: midemail-config
+            - secretRef:
+                name: midemail-secrets
+          ports:
+            - containerPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: midemail-orchestrator
+  namespace: midemail
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: midemail-orchestrator
+  template:
+    metadata:
+      labels:
+        app: midemail-orchestrator
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/your-org/midemail:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MIDEMAIL_SERVICE
+              value: orchestrator
+          envFrom:
+            - configMapRef:
+                name: midemail-config
+            - secretRef:
+                name: midemail-secrets
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: midemail-mail-worker
+  namespace: midemail
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: midemail-mail-worker
+  template:
+    metadata:
+      labels:
+        app: midemail-mail-worker
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/your-org/midemail:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MIDEMAIL_SERVICE
+              value: mail-worker
+          envFrom:
+            - configMapRef:
+                name: midemail-config
+            - secretRef:
+                name: midemail-secrets
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: midemail-smtp-inbound
+  namespace: midemail
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: midemail-smtp-inbound
+  template:
+    metadata:
+      labels:
+        app: midemail-smtp-inbound
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/your-org/midemail:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MIDEMAIL_SERVICE
+              value: smtp-inbound
+          envFrom:
+            - configMapRef:
+                name: midemail-config
+            - secretRef:
+                name: midemail-secrets
+          ports:
+            - containerPort: 2525
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: midemail-smtp-submission
+  namespace: midemail
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: midemail-smtp-submission
+  template:
+    metadata:
+      labels:
+        app: midemail-smtp-submission
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/your-org/midemail:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MIDEMAIL_SERVICE
+              value: smtp-submission
+          envFrom:
+            - configMapRef:
+                name: midemail-config
+            - secretRef:
+                name: midemail-secrets
+          ports:
+            - containerPort: 2587
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: midemail-autoconfig
+  namespace: midemail
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: midemail-autoconfig
+  template:
+    metadata:
+      labels:
+        app: midemail-autoconfig
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/your-org/midemail:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MIDEMAIL_SERVICE
+              value: autoconfig
+          envFrom:
+            - configMapRef:
+                name: midemail-config
+            - secretRef:
+                name: midemail-secrets
+          ports:
+            - containerPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: midemail-imap
+  namespace: midemail
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: midemail-imap
+  template:
+    metadata:
+      labels:
+        app: midemail-imap
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/your-org/midemail:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MIDEMAIL_SERVICE
+              value: imap
+          envFrom:
+            - configMapRef:
+                name: midemail-config
+            - secretRef:
+                name: midemail-secrets
+          ports:
+            - containerPort: 2993
